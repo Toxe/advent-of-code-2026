@@ -1,0 +1,20 @@
+if(BUILD_TESTING)
+    add_executable(tests
+        day01.cpp
+        libaoc/coords.cpp
+        libaoc/grid.cpp
+        libaoc/gridcell.cpp
+        libaoc/read_grid.cpp
+        libaoc/read_grouped_numbers.cpp
+        libaoc/read_input.cpp
+        libaoc/test_helpers.cpp
+    )
+
+    set_target_properties(tests PROPERTIES CXX_EXTENSIONS OFF)
+    target_compile_features(tests PUBLIC cxx_std_23)
+    target_compile_options(tests PRIVATE ${SANITIZER_COMPILE_OPTIONS} ${DEFAULT_COMPILER_OPTIONS} ${DEFAULT_COMPILER_WARNINGS})
+    target_link_options(tests PRIVATE ${SANITIZER_LINK_OPTIONS})
+    target_link_libraries(tests PRIVATE ${SANITIZER_LINK_LIBRARIES} Catch2::Catch2WithMain libaoc libday01)
+
+    add_test(NAME tests COMMAND tests)
+endif()

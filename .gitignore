@@ -1,0 +1,15 @@
+# CMake
+/build*
+CMakeUserPresets.json
+
+# CLion
+/.idea
+/cmake-build*
+
+# Visual Studio
+/.vs
+/out
+/CMakeSettings.json
+
+# Visual Studio Code
+/.vscode

@@ -1,0 +1,23 @@
+{
+    "name": "advent-of-code-2026",
+    "version": "0.0.1",
+    "builtin-baseline": "ed403b337098c6dab8fbdf4dfdba9ec89612eb27",
+    "dependencies": [
+        {
+            "name": "catch2",
+            "version>=": "3.16.1"
+        },
+        {
+            "name": "fakeit",
+            "version>=": "2.5.0"
+        },
+        {
+            "name": "fmt",
+            "version>=": "12.2.1"
+        },
+        {
+            "name": "nanobench",
+            "version>=": "4.6.0"
+        }
+    ]
+}
