@@ -16,7 +16,7 @@ add_library(libaoc
 )
 
 set_target_properties(libaoc PROPERTIES CXX_EXTENSIONS OFF)
-target_compile_features(libaoc PUBLIC cxx_std_23)
+target_compile_features(libaoc PUBLIC cxx_std_26)
 target_compile_options(libaoc PRIVATE ${SANITIZER_COMPILE_OPTIONS} ${DEFAULT_COMPILER_OPTIONS} ${DEFAULT_COMPILER_WARNINGS})
 target_link_options(libaoc PRIVATE ${SANITIZER_LINK_OPTIONS})
 target_link_libraries(libaoc PRIVATE ${SANITIZER_LINK_LIBRARIES} fmt::fmt)
