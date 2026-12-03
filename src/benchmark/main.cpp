@@ -13,39 +13,58 @@
 
 void example_input_day01()
 {
-    const std::vector<std::string> lines = {
-        "line1",
-        "line2",
+    const std::vector<int> numbers = {
+        57,
+        57,
+        55,
+        57,
+        76,
+        78,
+        57,
+        45,
+        43,
+        78,
+        43,
+        76,
+        43,
+        78,
+        57,
+        45,
+        57,
+        76,
+        43,
+        43,
+        76,
     };
 
     ankerl::nanobench::Bench().run("example input: day 01, part 1", [&] {
-        const auto result = day01_part1(lines);
+        const auto result = day01_part1(numbers);
         ankerl::nanobench::doNotOptimizeAway(result);
-        assert(result == 0);
+        assert(result == 186276);
     });
 
     ankerl::nanobench::Bench().run("example input: day 01, part 2", [&] {
-        const auto result = day01_part2(lines);
+        const auto result = day01_part2(numbers);
         ankerl::nanobench::doNotOptimizeAway(result);
-        assert(result == 0);
+        assert(result == 193050);
     });
 }
 
 void puzzle_input_day01()
 {
     auto input_stream = open_input_file(find_input_file("day01"));
-    const std::vector<std::string> input = read_lines_and_remove_empty_lines(*input_stream);
+    const std::vector<int> numbers = read_numbers(*input_stream);
 
     ankerl::nanobench::Bench().run("puzzle input: day 01, part 1", [&] {
-        const auto result = day01_part1(input);
+        const auto result = day01_part1(numbers);
         ankerl::nanobench::doNotOptimizeAway(result);
-        assert(result == 0);
+        assert(result == 206750750);
     });
 
     ankerl::nanobench::Bench().run("puzzle input: day 01, part 2", [&] {
-        const auto result = day01_part2(input);
+        const auto result = day01_part2(numbers);
         ankerl::nanobench::doNotOptimizeAway(result);
-        assert(result == 0);
+        assert(result == 25145320);
     });
 }
 

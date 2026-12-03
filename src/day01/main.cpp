@@ -10,8 +10,8 @@ int main(int argc, const char* argv[])
     if (!input_stream)
         return 1;
 
-    const std::vector<std::string> input = read_lines_and_remove_empty_lines(*input_stream);
+    const auto numbers = read_numbers(*input_stream);
 
-    print_result(01, 1, day01_part1(input));
-    print_result(01, 2, day01_part2(input));
+    print_result(1, 1, day01_part1(numbers));
+    print_result(1, 2, day01_part2(numbers));
 }

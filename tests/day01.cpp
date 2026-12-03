@@ -9,19 +9,38 @@ TEST_CASE("day 01")
 {
     SECTION("works with example input")
     {
-        const std::vector<std::string> lines = {
-            "line1",
-            "line2",
+        const std::vector<int> numbers = {
+            57,
+            57,
+            55,
+            57,
+            76,
+            78,
+            57,
+            45,
+            43,
+            78,
+            43,
+            76,
+            43,
+            78,
+            57,
+            45,
+            57,
+            76,
+            43,
+            43,
+            76,
         };
 
         SECTION("part 1")
         {
-            CHECK(day01_part1(lines) == 0);
+            CHECK(day01_part1(numbers) == 186276);
         }
 
         SECTION("part 2")
         {
-            CHECK(day01_part2(lines) == 0);
+            CHECK(day01_part2(numbers) == 193050);
         }
     }
 
@@ -29,16 +48,16 @@ TEST_CASE("day 01")
     {
         auto input_stream = open_input_file(find_input_file("day01"));
         REQUIRE(input_stream.has_value());
-        const std::vector<std::string> input = read_lines_and_remove_empty_lines(*input_stream);
+        const std::vector<int> numbers = read_numbers(*input_stream);
 
         SECTION("part 1")
         {
-            CHECK(day01_part1(input) == 0);
+            CHECK(day01_part1(numbers) == 206750750);
         }
 
         SECTION("part 2")
         {
-            CHECK(day01_part2(input) == 0);
+            CHECK(day01_part2(numbers) == 25145320);
         }
     }
 }
