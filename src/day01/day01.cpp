@@ -11,12 +11,9 @@ int get_top_three(const std::vector<int>& numbers, const auto cmp)
     for (const auto i : numbers)
         ++counted[i];
 
-    std::vector<std::pair<int, int>> sorted;
-
-    for (const auto pair : counted)
-        sorted.push_back(pair);
-
+    std::vector<std::pair<int, int>> sorted{counted.cbegin(), counted.cend()};
     std::sort(sorted.begin(), sorted.end(), [&](const auto& a, const auto& b) { return cmp(a.second, b.second); });
+
     return sorted.at(0).first * sorted.at(1).first * sorted.at(2).first;
 }
 
