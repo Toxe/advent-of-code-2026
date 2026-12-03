@@ -4,6 +4,7 @@
 #include "catch2/catch_test_macros.hpp"
 #include "catch2/matchers/catch_matchers_container_properties.hpp"
 #include "catch2/matchers/catch_matchers_string.hpp"
+#include "catch2/matchers/catch_matchers_vector.hpp"
 
 #include "read_input.hpp"
 #include "test_helpers.hpp"
@@ -207,5 +208,44 @@ TEST_CASE("libaoc: read_lines_and_remove_empty_lines()")
         CHECK_THAT(lines[0], Catch::Matchers::Equals("aaa"));
         CHECK_THAT(lines[1], Catch::Matchers::Equals("bbb"));
         CHECK_THAT(lines[2], Catch::Matchers::Equals("ccc"));
+    }
+}
+
+TEST_CASE("libaoc: read_numbers()")
+{
+    SECTION("reads all numbers")
+    {
+        std::istringstream input{
+            "1\n"
+            "21\n"
+            "321\n"
+            "4321\n"
+            "56789"};
+
+        const auto numbers = read_numbers(input);
+
+        CHECK_THAT(numbers, Catch::Matchers::SizeIs(5));
+        CHECK_THAT(numbers, Catch::Matchers::Equals(std::vector<int>{1, 21, 321, 4321, 56789}));
+    }
+
+    SECTION("handles empty lines")
+    {
+        std::istringstream input{
+            "\n"
+            "1\n"
+            "21\n"
+            "\n"
+            "\n"
+            "321\n"
+            "4321\n"
+            "\n"
+            "56789"
+            "\n"
+            "\n"};
+
+        const auto numbers = read_numbers(input);
+
+        CHECK_THAT(numbers, Catch::Matchers::SizeIs(5));
+        CHECK_THAT(numbers, Catch::Matchers::Equals(std::vector<int>{1, 21, 321, 4321, 56789}));
     }
 }

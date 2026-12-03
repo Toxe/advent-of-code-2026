@@ -69,3 +69,14 @@ std::vector<std::string> read_lines_and_remove_empty_lines(std::istream& input)
 
     return lines;
 }
+
+std::vector<int> read_numbers(std::istream& input)
+{
+    std::vector<int> numbers;
+    int value = 0;
+
+    while (input >> value)
+        numbers.push_back(value);
+
+    return numbers;
+}
