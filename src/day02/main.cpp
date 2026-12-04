@@ -1,0 +1,17 @@
+#include "print_results.hpp"
+#include "read_input.hpp"
+
+#include "day02.hpp"
+
+int main(int argc, const char* argv[])
+{
+    auto input_stream = open_input_file(get_input_filename({argv, static_cast<std::size_t>(argc)}));
+
+    if (!input_stream)
+        return 1;
+
+    const std::string input = read_single_line(*input_stream);
+
+    print_result(2, 1, day02_part1(input));
+    print_result(2, 2, day02_part2(input));
+}
