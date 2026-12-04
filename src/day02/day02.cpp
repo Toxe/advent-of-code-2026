@@ -1,9 +1,7 @@
 #include "day02.hpp"
 
-#include <utility>
-
 #include <algorithm>
-#include <functional>
+#include <utility>
 
 int distance_from_red_to_waypoint(const char wp)
 {
