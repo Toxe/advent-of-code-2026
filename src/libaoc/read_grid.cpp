@@ -1,7 +1,41 @@
 #include "read_grid.hpp"
 
+#include <cctype>
 #include <stdexcept>
 #include <string>
+
+Grid<char> read_ascii_grid(std::istream& input)
+{
+    std::vector<std::vector<Grid<char>::value_type>> data;
+    std::string line;
+
+    while (std::getline(input, line)) {
+        if (line.empty())
+            break;
+
+        std::vector<Grid<char>::value_type> values;
+
+        for (const char c : line) {
+            if (!std::isprint(c))
+                throw std::runtime_error{"invalid input"};
+
+            values.push_back(static_cast<Grid<char>::value_type>(c));
+        }
+
+        if (!data.empty() && values.size() != data.front().size())
+            throw std::runtime_error{"column size mismatch"};
+
+        data.push_back(values);
+    }
+
+    Grid<char> grid{static_cast<int>(data[0].size()), static_cast<int>(data.size())};
+
+    for (std::size_t row = 0; row < data.size(); ++row)
+        for (std::size_t col = 0; col < data[row].size(); ++col)
+            grid[static_cast<Grid<char>::size_type>(row)][static_cast<Grid<char>::size_type>(col)] = data[row][col];
+
+    return grid;
+}
 
 ByteGrid read_digit_grid(std::istream& input)
 {
