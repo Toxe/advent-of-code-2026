@@ -11,6 +11,7 @@
 
 #include "../day01/day01.hpp"
 #include "../day02/day02.hpp"
+#include "../day03/day03.hpp"
 
 void example_input_day01()
 {
@@ -120,11 +121,253 @@ void puzzle_input_day02()
     });
 }
 
+void example_input_day03()
+{
+    {
+        std::istringstream input1{
+            "#...#\n"
+            ".....\n"
+            ".....\n"
+            ".....\n"
+            "#...#\n"};
+
+        std::istringstream input2{
+            ".#..#\n"
+            ".....\n"
+            ".....\n"
+            ".#..#\n"
+            ".....\n"};
+
+        std::istringstream input3{
+            ".....\n"
+            ".....\n"
+            ".##..\n"
+            ".##..\n"
+            ".....\n"};
+
+        std::istringstream input4{
+            "#.###\n"
+            ".##.#\n"
+            "##.##\n"
+            ".#.#.\n"
+            ".##.#\n"};
+
+        std::istringstream input5{
+            "#..#\n"
+            ".##.\n"
+            ".##.\n"
+            "#..#\n"};
+
+        std::istringstream input6{
+            "#...#\n"
+            ".....\n"
+            "..#.#\n"
+            ".....\n"
+            "#.#.#\n"};
+
+        std::istringstream input7{
+            "#...#..\n"
+            ".......\n"
+            "..#...#\n"
+            ".......\n"
+            "#...#..\n"
+            ".......\n"
+            "..#...#\n"};
+
+        std::istringstream input8{
+            ".##..\n"
+            ".##.#\n"
+            ".....\n"
+            "#.##.\n"
+            "..##.\n"};
+
+        std::istringstream input9{
+            "#.#.#\n"
+            ".....\n"
+            "#.#.#\n"
+            ".....\n"
+            "#.#.#\n"};
+
+        std::istringstream input10{
+            "#####\n"
+            "#####\n"
+            "#####\n"
+            "#####\n"
+            "#####\n"};
+
+        const auto grid1 = read_ascii_grid(input1);
+        const auto grid2 = read_ascii_grid(input2);
+        const auto grid3 = read_ascii_grid(input3);
+        const auto grid4 = read_ascii_grid(input4);
+        const auto grid5 = read_ascii_grid(input5);
+        const auto grid6 = read_ascii_grid(input6);
+        const auto grid7 = read_ascii_grid(input7);
+        const auto grid8 = read_ascii_grid(input8);
+        const auto grid9 = read_ascii_grid(input9);
+        const auto grid10 = read_ascii_grid(input10);
+
+        ankerl::nanobench::Bench().run("example input: day 03, part 1", [&] {
+            const auto result1 = day03_part1(grid1);
+            const auto result2 = day03_part1(grid2);
+            const auto result3 = day03_part1(grid3);
+            const auto result4 = day03_part1(grid4);
+            const auto result5 = day03_part1(grid5);
+            const auto result6 = day03_part1(grid6);
+            const auto result7 = day03_part1(grid7);
+            const auto result8 = day03_part1(grid8);
+            const auto result9 = day03_part1(grid9);
+            const auto result10 = day03_part1(grid10);
+            ankerl::nanobench::doNotOptimizeAway(result1);
+            ankerl::nanobench::doNotOptimizeAway(result2);
+            ankerl::nanobench::doNotOptimizeAway(result3);
+            ankerl::nanobench::doNotOptimizeAway(result4);
+            ankerl::nanobench::doNotOptimizeAway(result5);
+            ankerl::nanobench::doNotOptimizeAway(result6);
+            ankerl::nanobench::doNotOptimizeAway(result7);
+            ankerl::nanobench::doNotOptimizeAway(result8);
+            ankerl::nanobench::doNotOptimizeAway(result9);
+            ankerl::nanobench::doNotOptimizeAway(result10);
+            assert(result1 == 1);
+            assert(result2 == 1);
+            assert(result3 == 1);
+            assert(result4 == 1);
+            assert(result5 == 2);
+            assert(result6 == 2);
+            assert(result7 == 2);
+            assert(result8 == 2);
+            assert(result9 == 5);
+            assert(result10 == 30);
+        });
+    }
+
+    {
+        std::istringstream input1{
+            "#...#\n"
+            ".....\n"
+            ".....\n"
+            ".....\n"
+            "#...#\n"};
+
+        std::istringstream input2{
+            ".#...\n"
+            "....#\n"
+            ".....\n"
+            "#....\n"
+            "...#.\n"};
+
+        std::istringstream input3{
+            "..#..\n"
+            ".....\n"
+            "#...#\n"
+            ".....\n"
+            "..#..\n"};
+
+        std::istringstream input4{
+            "....#..\n"
+            ".......\n"
+            "#......\n"
+            ".......\n"
+            "......#\n"
+            ".......\n"
+            "..#....\n"};
+
+        std::istringstream input5{
+            "#..#..#\n"
+            ".......\n"
+            ".......\n"
+            "#..#..#\n"
+            ".......\n"
+            ".......\n"
+            "#..#..#\n"};
+
+        std::istringstream input6{
+            "..#....\n"
+            "....#..\n"
+            ".#....#\n"
+            "...#...\n"
+            "#....#.\n"
+            "..#....\n"
+            "....#..\n"};
+
+        std::istringstream input7{
+            "#.###\n"
+            ".##.#\n"
+            "##.##\n"
+            ".#.#.\n"
+            ".##.#\n"};
+
+        std::istringstream input8{
+            "#######\n"
+            "#######\n"
+            "#######\n"
+            "#######\n"
+            "#######\n"
+            "#######\n"
+            "#######\n"};
+
+        const auto grid1 = read_ascii_grid(input1);
+        const auto grid2 = read_ascii_grid(input2);
+        const auto grid3 = read_ascii_grid(input3);
+        const auto grid4 = read_ascii_grid(input4);
+        const auto grid5 = read_ascii_grid(input5);
+        const auto grid6 = read_ascii_grid(input6);
+        const auto grid7 = read_ascii_grid(input7);
+        const auto grid8 = read_ascii_grid(input8);
+
+        ankerl::nanobench::Bench().run("example input: day 03, part 2", [&] {
+            const auto result1 = day03_part2(grid1);
+            const auto result2 = day03_part2(grid2);
+            const auto result3 = day03_part2(grid3);
+            const auto result4 = day03_part2(grid4);
+            const auto result5 = day03_part2(grid5);
+            const auto result6 = day03_part2(grid6);
+            const auto result7 = day03_part2(grid7);
+            const auto result8 = day03_part2(grid8);
+            ankerl::nanobench::doNotOptimizeAway(result1);
+            ankerl::nanobench::doNotOptimizeAway(result2);
+            ankerl::nanobench::doNotOptimizeAway(result3);
+            ankerl::nanobench::doNotOptimizeAway(result4);
+            ankerl::nanobench::doNotOptimizeAway(result5);
+            ankerl::nanobench::doNotOptimizeAway(result6);
+            ankerl::nanobench::doNotOptimizeAway(result7);
+            ankerl::nanobench::doNotOptimizeAway(result8);
+            assert(result1 == 1);
+            assert(result2 == 1);
+            assert(result3 == 1);
+            assert(result4 == 1);
+            assert(result5 == 6);
+            assert(result6 == 6);
+            assert(result7 == 5);
+            assert(result8 == 196);
+        });
+    }
+}
+
+void puzzle_input_day03()
+{
+    auto input_stream = open_input_file(find_input_file("day03"));
+    const auto grid = read_ascii_grid(*input_stream);
+
+    ankerl::nanobench::Bench().run("puzzle input: day 03, part 1", [&] {
+        const auto result = day03_part1(grid);
+        ankerl::nanobench::doNotOptimizeAway(result);
+        assert(result == 382);
+    });
+
+    ankerl::nanobench::Bench().run("puzzle input: day 03, part 2", [&] {
+        const auto result = day03_part2(grid);
+        ankerl::nanobench::doNotOptimizeAway(result);
+        assert(result == 1865);
+    });
+}
+
 int main()
 {
     example_input_day01();
     example_input_day02();
+    example_input_day03();
 
     puzzle_input_day01();
     puzzle_input_day02();
+    puzzle_input_day03();
 }
