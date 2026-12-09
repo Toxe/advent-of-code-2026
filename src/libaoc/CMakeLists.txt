@@ -11,6 +11,8 @@ add_library(libaoc
         read_grouped_numbers.hpp
         read_input.cpp
         read_input.hpp
+        str.cpp
+        str.hpp
         test_helpers.cpp
         test_helpers.hpp
 )

@@ -9,6 +9,7 @@ if(BUILD_TESTING)
         libaoc/read_grid.cpp
         libaoc/read_grouped_numbers.cpp
         libaoc/read_input.cpp
+        libaoc/str.cpp
         libaoc/test_helpers.cpp
     )
 
