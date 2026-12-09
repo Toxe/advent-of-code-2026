@@ -7,11 +7,13 @@
 #include "read_grid.hpp"
 #include "read_grouped_numbers.hpp"
 #include "read_input.hpp"
+#include "str.hpp"
 #include "test_helpers.hpp"
 
 #include "../day01/day01.hpp"
 #include "../day02/day02.hpp"
 #include "../day03/day03.hpp"
+#include "../day04/day04.hpp"
 
 void example_input_day01()
 {
@@ -361,13 +363,77 @@ void puzzle_input_day03()
     });
 }
 
+void example_input_day04()
+{
+    const std::vector<std::string> lines1 = {
+        "rgbrgbrgbr",
+        "?rv",
+        "o??v???y",
+        "??bg?v??",
+        "??b?????",
+        "???",
+    };
+
+    const std::vector<std::string> lines2 = {
+        "rro??",
+        "?g",
+        "?g???",
+        "??r?????",
+        "??g?",
+        "??",
+        "yy?v?o",
+        "???v",
+        "b?g??",
+        "?y??v?or",
+        "????r?o",
+        "??",
+        "?????",
+        "?r??v?r",
+    };
+
+    const std::string input2 = str_concat(lines2);
+
+    ankerl::nanobench::Bench().run("example input: day 04, part 1", [&] {
+        const auto result = day04_part1(lines1);
+        ankerl::nanobench::doNotOptimizeAway(result);
+        assert(result == 16);
+    });
+
+    ankerl::nanobench::Bench().run("example input: day 04, part 2", [&] {
+        const auto result = day04_part2(input2);
+        ankerl::nanobench::doNotOptimizeAway(result);
+        assert(result == 16);
+    });
+}
+
+void puzzle_input_day04()
+{
+    auto input_stream = open_input_file(find_input_file("day04"));
+    const std::vector<std::string> input1 = read_lines_and_remove_empty_lines(*input_stream);
+    const std::string input2 = str_concat(input1);
+
+    ankerl::nanobench::Bench().run("puzzle input: day 04, part 1", [&] {
+        const auto result = day04_part1(input1);
+        ankerl::nanobench::doNotOptimizeAway(result);
+        assert(result == 7964);
+    });
+
+    ankerl::nanobench::Bench().run("puzzle input: day 04, part 2", [&] {
+        const auto result = day04_part2(input2);
+        ankerl::nanobench::doNotOptimizeAway(result);
+        assert(result == 1579);
+    });
+}
+
 int main()
 {
     example_input_day01();
     example_input_day02();
     example_input_day03();
+    example_input_day04();
 
     puzzle_input_day01();
     puzzle_input_day02();
     puzzle_input_day03();
+    puzzle_input_day04();
 }
