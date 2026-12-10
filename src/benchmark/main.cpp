@@ -14,6 +14,7 @@
 #include "../day02/day02.hpp"
 #include "../day03/day03.hpp"
 #include "../day04/day04.hpp"
+#include "../day05/day05.hpp"
 
 void example_input_day01()
 {
@@ -425,15 +426,52 @@ void puzzle_input_day04()
     });
 }
 
+void example_input_day05()
+{
+    const std::string input{"[9] [*9] [/2] [1->9] [oct] [bksp]"};
+
+    ankerl::nanobench::Bench().run("example input: day 05, part 1", [&] {
+        const auto result = day05_part1(input);
+        ankerl::nanobench::doNotOptimizeAway(result);
+        assert(result == 4268);
+    });
+
+    ankerl::nanobench::Bench().run("example input: day 05, part 2", [&] {
+        const auto result = day05_part2(input);
+        ankerl::nanobench::doNotOptimizeAway(result);
+        assert(result == 35332647);
+    });
+}
+
+void puzzle_input_day05()
+{
+    auto input_stream = open_input_file(find_input_file("day05"));
+    const std::string input = read_single_line(*input_stream);
+
+    ankerl::nanobench::Bench().run("puzzle input: day 05, part 1", [&] {
+        const auto result = day05_part1(input);
+        ankerl::nanobench::doNotOptimizeAway(result);
+        assert(result == 20946);
+    });
+
+    ankerl::nanobench::Bench().run("puzzle input: day 05, part 2", [&] {
+        const auto result = day05_part2(input);
+        ankerl::nanobench::doNotOptimizeAway(result);
+        assert(result == 38466243);
+    });
+}
+
 int main()
 {
     example_input_day01();
     example_input_day02();
     example_input_day03();
     example_input_day04();
+    example_input_day05();
 
     puzzle_input_day01();
     puzzle_input_day02();
     puzzle_input_day03();
     puzzle_input_day04();
+    puzzle_input_day05();
 }

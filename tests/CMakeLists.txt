@@ -4,6 +4,7 @@ if(BUILD_TESTING)
         day02.cpp
         day03.cpp
         day04.cpp
+        day05.cpp
         libaoc/coords.cpp
         libaoc/grid.cpp
         libaoc/gridcell.cpp
@@ -18,7 +19,7 @@ if(BUILD_TESTING)
     target_compile_features(tests PUBLIC cxx_std_26)
     target_compile_options(tests PRIVATE ${SANITIZER_COMPILE_OPTIONS} ${DEFAULT_COMPILER_OPTIONS} ${DEFAULT_COMPILER_WARNINGS})
     target_link_options(tests PRIVATE ${SANITIZER_LINK_OPTIONS})
-    target_link_libraries(tests PRIVATE ${SANITIZER_LINK_LIBRARIES} Catch2::Catch2WithMain libaoc libday01 libday02 libday03 libday04)
+    target_link_libraries(tests PRIVATE ${SANITIZER_LINK_LIBRARIES} Catch2::Catch2WithMain libaoc libday01 libday02 libday03 libday04 libday05)
 
     add_test(NAME tests COMMAND tests)
 endif()
